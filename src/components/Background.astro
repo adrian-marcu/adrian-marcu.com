@@ -361,13 +361,17 @@ const companies = await getCompanies();
 		}
 		.logo {
 			margin-left: 0;
-			align-self: start;
 		}
+		/* Logo and company name share the first row; roles below use the full width. */
 		.body {
-			grid-column: 2;
+			display: contents;
 		}
 		.org {
+			align-self: center;
 			padding-top: 0;
+		}
+		.body > :not(.org) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>
